@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YatraMitra - Student Travel & Expense Companion (India)</title>
+  <meta name="description" content="Ultimate student travel platform for India: Discover adventure & scenic places, find budget hostels with per-day rates, track trip expenses, and split group bills effortlessly.">
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tracker.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">🇮🇳</div>
+        <div>Yatra<span>Mitra</span><span class="badge">Student Travel</span></div>
+      </a>
+
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="tab-explore">🧭 Explore Spots</button>
+        <button class="tab-btn" data-tab="tab-hostels">🛏️ Hostels & Stays</button>
+        <button class="tab-btn" data-tab="tab-tracker">💰 Expense Tracker</button>
+        <button class="tab-btn" data-tab="tab-planner">📅 Itinerary Planner</button>
+        <button class="tab-btn" data-tab="tab-hacks">💡 Student Hacks</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-tag">⚡ India's #1 Student Backpacking Portal</div>
+      <h1 class="hero-title">Explore India on a <span>Student Budget</span></h1>
+      <p class="hero-subtitle">Discover top adventure spots & scenic views, compare verified hostels with daily tariffs (starting ₹350/day), track trip expenditures, and settle group bills automatically.</p>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-val">15+</div>
+          <div class="stat-lbl">Top Student Hubs</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">₹350/day</div>
+          <div class="stat-lbl">Starting Dorm Rate</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">100% Free</div>
+          <div class="stat-lbl">Group Bill Splitter</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">4.9 ★</div>
+          <div class="stat-lbl">Student Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="container" style="margin-top: 32px;">
+
+    <!-- TAB 1: EXPLORE SPOTS -->
+    <div id="tab-explore" class="tab-panel active">
+      <!-- Search & Filters -->
+      <div class="filter-bar">
+        <div class="search-input-group">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="dest-search-input" class="search-input" placeholder="Search by destination name, state (e.g. Rishikesh, Goa, Kerala), or activity (Rafting, Treks)...">
+        </div>
+
+        <div class="filter-chips">
+          <span class="filter-label">Vibe & Style:</span>
+          <button class="chip cat-chip active" data-cat="All">All Vibes</button>
+          <button class="chip cat-chip" data-cat="Adventure">⚡ Adventure & Thrills</button>
+          <button class="chip cat-chip" data-cat="Views">🏔️ Views & Nature</button>
+          <button class="chip cat-chip" data-cat="Beaches">🏖️ Budget Beaches</button>
+          <button class="chip cat-chip" data-cat="Heritage">🏰 Culture & Heritage</button>
+        </div>
+
+        <div class="filter-chips">
+          <span class="filter-label">Region:</span>
+          <button class="chip region-chip active" data-region="All">All India</button>
+          <button class="chip region-chip" data-region="North">North India</button>
+          <button class="chip region-chip" data-region="South">South India</button>
+          <button class="chip region-chip" data-region="West">West India</button>
+          <button class="chip region-chip" data-region="East">East India</button>
+          <button class="chip region-chip" data-region="North-East">North-East</button>
+        </div>
+      </div>
+
+      <!-- Destination Cards Grid -->
+      <div id="destinations-grid" class="grid-container">
+        <!-- Rendered dynamically by js/app.js -->
+      </div>
+    </div>
+
+    <!-- TAB 2: HOSTELS & STAYS -->
+    <div id="tab-hostels" class="tab-panel">
+      <div class="filter-bar" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+        <div>
+          <h2 style="font-size:1.4rem; font-weight:800; color:var(--text-main);">Student Hostels, Homestays & Tariffs</h2>
+          <p style="color:var(--text-muted); font-size:0.88rem;">Filter verified hostels (Zostel, Hosteller, Backpackers) with per-day dorm and private rates.</p>
+        </div>
+        <div style="min-width: 240px;">
+          <select id="hostel-filter-dest" class="form-select">
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+      </div>
+
+      <div id="hostels-list-container" style="display:flex; flex-direction:column; gap:16px;">
+        <!-- Rendered dynamically by js/app.js -->
+      </div>
+    </div>
+
+    <!-- TAB 3: EXPENSE TRACKER & GROUP SPLITTER -->
+    <div id="tab-tracker" class="tab-panel">
+      <div class="tracker-layout">
+        
+        <!-- Left Panel: Personal Expense Tracker -->
+        <div class="tracker-box">
+          <div class="tracker-title">
+            <span>💳 Personal Trip Budget & Expenditure</span>
+          </div>
+
+          <div class="budget-overview-card">
+            <div class="budget-row">
+              <div>
+                <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">Total Trip Budget</div>
+                <div id="budget-display-val" class="budget-val">₹5,000</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">Total Spent</div>
+                <div id="spent-display-val" style="font-size:1.3rem; font-weight:800; color:#EF4444;">₹0</div>
+              </div>
+            </div>
+
+            <div class="progress-track" style="margin: 12px 0 8px;">
+              <div id="budget-progress-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem;">
+              <span id="budget-percent-text" style="color:var(--primary); font-weight:700;">0% Budget Utilized</span>
+              <span>Remaining: <strong id="balance-display-val" style="color:var(--primary)">₹5,000</strong></span>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-top:14px;">
+              <input type="number" id="budget-input" class="form-input" placeholder="Set Budget (₹)" style="padding:8px 12px; font-size:0.85rem;">
+              <button id="set-budget-btn" class="btn btn-outline btn-sm">Update Budget</button>
+            </div>
+          </div>
+
+          <!-- Add Expense Form -->
+          <form id="add-expense-form" style="background:rgba(15,23,42,0.6); padding:16px; border-radius:var(--radius-md); border:1px solid var(--border-color); margin-bottom:20px;">
+            <div style="font-weight:700; font-size:0.9rem; margin-bottom:10px; color:var(--primary);">➕ Log New Expenditure</div>
+            <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:10px; margin-bottom:10px;">
+              <input type="text" id="exp-title-input" class="form-input" placeholder="Title (e.g. Rafting Fee, Thali)" required>
+              <input type="number" id="exp-amount-input" class="form-input" placeholder="Amount (₹)" required>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <select id="exp-cat-select" class="form-select">
+                <option value="Stay">🏨 Stay / Lodging</option>
+                <option value="Food">🍽️ Food & Snacks</option>
+                <option value="Transport">🛵 Transport & Fuel</option>
+                <option value="Activities">🌊 Adventure & Tickets</option>
+                <option value="Misc">🛍️ Misc / Shopping</option>
+              </select>
+              <button type="submit" class="btn btn-primary btn-full">Add Expense</button>
+            </div>
+          </form>
+
+          <!-- Category Donut Chart Visual -->
+          <div class="chart-container">
+            <div style="position:relative; width:90px; height:90px; flex-shrink:0;">
+              <svg id="donut-svg" viewBox="0 0 100 100" style="transform: rotate(-90deg); width:100%; height:100%;"></svg>
+            </div>
+            <div id="chart-legend" class="donut-legend">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Expenditure List -->
+          <div style="font-weight:700; font-size:0.95rem; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+            <span>📋 Expenditure Log</span>
+            <button id="export-expenses-btn" class="btn btn-outline btn-sm">📲 Export Summary</button>
+          </div>
+          <div id="personal-expense-list" class="expense-list">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Right Panel: Student Group Bill Splitter -->
+        <div class="tracker-box">
+          <div class="tracker-title">
+            <span>👥 Student Group Bill Splitter</span>
+          </div>
+
+          <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:16px;">Add your travel crew members and shared expenses (taxis, group meals, stays). YatraMitra auto-calculates minimum settle-up transactions!</p>
+
+          <!-- Group Members Chips -->
+          <div style="margin-bottom:16px;">
+            <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">TRAVEL CREW:</div>
+            <div id="group-members-chips" class="filter-chips" style="margin-bottom:10px;">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="member-name-input" class="form-input" placeholder="Add Friend Name (e.g. Rohan)" style="padding:8px 12px; font-size:0.85rem;">
+              <button id="add-member-btn" class="btn btn-outline btn-sm">Add Member</button>
+            </div>
+          </div>
+
+          <!-- Add Group Expense Form -->
+          <form id="add-group-expense-form" style="background:rgba(15,23,42,0.6); padding:16px; border-radius:var(--radius-md); border:1px solid var(--border-color); margin-bottom:20px;">
+            <div style="font-weight:700; font-size:0.9rem; margin-bottom:10px; color:var(--secondary);">🤝 Log Shared Group Bill</div>
+            <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:10px; margin-bottom:10px;">
+              <input type="text" id="group-exp-title" class="form-input" placeholder="Bill Title (e.g. Taxi to Kasol)" required>
+              <input type="number" id="group-exp-amount" class="form-input" placeholder="Total Paid (₹)" required>
+            </div>
+            <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:10px;">
+              <select id="group-exp-payer" class="form-select">
+                <!-- Dynamically populated -->
+              </select>
+              <button type="submit" class="btn btn-primary btn-full">Split Equal</button>
+            </div>
+          </form>
+
+          <!-- Shared Bills List -->
+          <div style="font-weight:700; font-size:0.95rem; margin-bottom:10px;">🧾 Shared Group Bills</div>
+          <div id="group-expenses-list" class="expense-list" style="max-height: 200px; margin-bottom: 20px;">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Settle Up Summary Card -->
+          <div class="settle-card">
+            <div style="font-weight:800; color:var(--text-main); font-size:0.95rem; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+              <span>⚡ Who Owes Whom (Settle Up Report)</span>
+            </div>
+            <div id="settle-up-summary">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 4: ITINERARY PLANNER -->
+    <div id="tab-planner" class="tab-panel">
+      <div style="margin-bottom: 24px;">
+        <h2 style="font-size:1.4rem; font-weight:800; color:var(--text-main);">Curated Student Travel Itineraries</h2>
+        <p style="color:var(--text-muted); font-size:0.88rem;">Adopt pre-made 3-day to 4-day budget plans or build your own custom day-by-day itinerary!</p>
+      </div>
+
+      <div id="prebuilt-itineraries-grid" class="grid-container" style="margin-bottom: 36px;">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Custom Builder Grid -->
+      <div class="tracker-layout">
+        <!-- Left: Custom Itinerary List -->
+        <div class="tracker-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <div class="tracker-title" style="margin:0; border:none; padding:0;">📍 My Custom Day-by-Day Plan</div>
+            <div style="font-size:0.9rem; font-weight:700; color:var(--primary);">Est. Cost: <span id="custom-plan-total-est">₹0</span></div>
+          </div>
+
+          <!-- Add Custom Day Form -->
+          <div style="background:rgba(15,23,42,0.6); padding:16px; border-radius:var(--radius-md); border:1px solid var(--border-color); margin-bottom:16px;">
+            <div style="font-weight:700; font-size:0.85rem; color:var(--secondary); margin-bottom:8px;">➕ ADD NEW DAY ACTIVITY</div>
+            <div style="display:grid; grid-template-columns: 2fr 1fr; gap:10px; margin-bottom:8px;">
+              <input type="text" id="plan-title-input" class="form-input" placeholder="Day Title (e.g. Paragliding & Trek)">
+              <input type="number" id="plan-cost-input" class="form-input" placeholder="Target Cost (₹)">
+            </div>
+            <input type="text" id="plan-notes-input" class="form-input" placeholder="Notes (e.g. Reach spot by 8 AM, carry water)" style="margin-bottom:10px;">
+            <button id="add-day-btn" class="btn btn-primary btn-full btn-sm">Add to Itinerary</button>
+          </div>
+
+          <div id="custom-itinerary-list" class="expense-list">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Right: Student Packing Checklist -->
+        <div class="tracker-box">
+          <div class="tracker-title">🎒 Essential Student Travel Checklist</div>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">Don't leave home without these student trip essentials!</p>
+
+          <div style="display:flex; gap:8px; margin-bottom:16px;">
+            <input type="text" id="checklist-input" class="form-input" placeholder="Add custom item (e.g. Rain Cover)">
+            <button id="add-checklist-btn" class="btn btn-outline btn-sm">Add</button>
+          </div>
+
+          <div id="packing-checklist-items" style="display:flex; flex-direction:column; gap:8px;">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: STUDENT HACKS -->
+    <div id="tab-hacks" class="tab-panel">
+      <div style="margin-bottom: 24px;">
+        <h2 style="font-size:1.4rem; font-weight:800; color:var(--text-main);">Pro Travel Hacks & Student Concessions</h2>
+        <p style="color:var(--text-muted); font-size:0.88rem;">Insider budget-saving tricks for Indian railways, hostels, food, and emergency safety.</p>
+      </div>
+
+      <div id="student-hacks-grid" class="grid-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Detail Modal Popup -->
+  <div id="detail-modal" class="modal-backdrop">
+    <div id="modal-window-content" class="modal-window">
+      <!-- Rendered dynamically when clicking Explore -->
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
